@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche PREZ – K-STARS × Japan Expo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080810;
+    --card: #0f0f1a;
+    --border: rgba(255,255,255,0.07);
+    --pink: #ff2d78;
+    --cyan: #00e5ff;
+    --yellow: #ffe135;
+    --white: #f0f0f8;
+    --muted: rgba(240,240,248,0.45);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* --- BACKGROUND --- */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 10% 10%, rgba(255,45,120,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 90% 80%, rgba(0,229,255,0.10) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* noise grain */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* --- HEADER --- */
+  header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .label-tag {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--pink);
+    background: rgba(255,45,120,0.12);
+    border: 1px solid rgba(255,45,120,0.3);
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 10vw, 96px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, var(--white) 30%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-top: 8px;
+  }
+
+  .header-right {
+    text-align: right;
+  }
+
+  .date-badge {
+    background: var(--yellow);
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    padding: 10px 20px;
+    display: inline-block;
+    transform: skewX(-4deg);
+  }
+
+  .co-brand {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  /* --- DIVIDER --- */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, var(--pink), var(--cyan), transparent);
+    margin-bottom: 40px;
+    opacity: 0.5;
+  }
+
+  /* --- TABLE HEADER --- */
+  .table-header {
+    display: grid;
+    grid-template-columns: 80px 160px 1fr;
+    gap: 0;
+    padding: 0 24px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .table-header span {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* --- ROWS --- */
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .entry {
+    display: grid;
+    grid-template-columns: 80px 160px 1fr;
+    gap: 0;
+    padding: 20px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: all 0.25s ease;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    animation: slideIn 0.5s ease both;
+  }
+
+  .entry::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--pink), var(--cyan));
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .entry:hover {
+    background: #13131f;
+    border-color: rgba(255,45,120,0.25);
+    transform: translateX(4px);
+  }
+
+  .entry:hover::before { opacity: 1; }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .entry:nth-child(1)  { animation-delay: 0.05s; }
+  .entry:nth-child(2)  { animation-delay: 0.10s; }
+  .entry:nth-child(3)  { animation-delay: 0.15s; }
+  .entry:nth-child(4)  { animation-delay: 0.20s; }
+  .entry:nth-child(5)  { animation-delay: 0.25s; }
+  .entry:nth-child(6)  { animation-delay: 0.30s; }
+  .entry:nth-child(7)  { animation-delay: 0.35s; }
+  .entry:nth-child(8)  { animation-delay: 0.40s; }
+  .entry:nth-child(9)  { animation-delay: 0.45s; }
+  .entry:nth-child(10) { animation-delay: 0.50s; }
+
+  .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+    align-self: center;
+    transition: color 0.25s;
+  }
+
+  .entry:hover .num { color: var(--pink); }
+
+  .group-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    align-self: center;
+    padding-right: 16px;
+  }
+
+  .desc {
+    font-size: 13.5px;
+    font-weight: 300;
+    color: rgba(240,240,248,0.75);
+    line-height: 1.6;
+    align-self: center;
+  }
+
+  .desc em {
+    font-style: normal;
+    color: var(--cyan);
+    font-weight: 500;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    margin-top: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .star-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    .entry, .table-header {
+      grid-template-columns: 50px 120px 1fr;
+    }
+    .group-name { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="brand">
+      <span class="label-tag">K-STARS × Japan Expo</span>
+      <h1>Fiche<br>PREZ</h1>
+      <p class="subtitle">Order of passage — 10 participants</p>
+    </div>
+    <div class="header-right">
+      <div class="date-badge">27 Février 2026</div>
+      <p class="co-brand">ジャパンエキスポ · ジュニア</p>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <div class="table-header">
+    <span>N°</span>
+    <span>Groupe</span>
+    <span>Présentation</span>
+  </div>
+
+  <div class="entries">
+
+    <div class="entry">
+      <div class="num">01</div>
+      <div class="group-name">Fine Squad</div>
+      <div class="desc">Crew K-pop basé à <em>Marseille</em> — 16 membres — Créé en 2023</div>
+    </div>
+
+    <div class="entry">
+      <div class="num">02</div>
+      <div class="group-name">K-MELEŌ</div>
+      <div class="desc">Professeur de danse &amp; coach sportif — <em>World of Dance Paris 2025</em> / Sanshow 2025 — Vice-champion K-pop Championship Nice 2023</div>
+    </div>
+
+    <div class="entry">
+      <div class="num">03</div>
+      <div class="group-name">Luka</div>
+      <div class="desc">19 ans · Toulon — Danse depuis 2018 grâce à la K-pop — Inspiré par <em>Taemin, Yeonjun, Yumeki</em></div>
+    </div>
+
+    <div class="entry">
+      <div class="num">04</div>
+      <div class="group-name">CJ</div>
+      <div class="desc">14 ans — <em>2 ans</em> de danse K-pop</div>
+    </div>
+
+    <div class="entry">
+      <div class="num">05</div>
+      <div class="group-name">Butterfly</div>
+      <div class="desc">Meilleures amies — Viennent de <em>Vienne (Autriche)</em> — Réunies par la passion de la danse</div>
+    </div>
+
+    <div class="entry">
+      <div class="num">06</div>
+      <div class="group-name">Suna</div>
+      <div class="desc">Franco-coréenne — Danse depuis 3 ans — Rêve : <em>devenir Idol</em></div>
+    </div>
+
+    <div class="entry">
+      <div class="num">07</div>
+      <div class="group-name">Melon Soda</div>
+      <div class="desc">Duo meilleures amies — <em>Multi-styles</em> — Nom inspiré par leur passion pour la cuisine</div>
+    </div>
+
+    <div class="entry">
+      <div class="num">08</div>
+      <div class="group-name">Vezana</div>
+      <div class="desc">4 ans de danse moderne — Passion <em>K-pop, waacking &amp; ragga</em> — Covers danse, chant + compositions piano</div>
+    </div>
+
+    <div class="entry">
+      <div class="num">09</div>
+      <div class="group-name">RedBloom</div>
+      <div class="desc">Crew basé à <em>Toulon</em> — Fondé en 2022 — Groupe d'amis passionnés — concours &amp; scènes</div>
+    </div>
+
+    <div class="entry">
+      <div class="num">10</div>
+      <div class="group-name">Blossom</div>
+      <div class="desc">21 ans — Danse depuis <em>8 ans</em> — Membre du crew Mad Squad — solo aujourd'hui</div>
+    </div>
+
+  </div>
+
+  <footer>
+    <span>K-STARS Competition — Japan Expo Junior 2026</span>
+    <span class="star-count">★ 10 PARTICIPANTS ★</span>
+    <span>27.02.2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
